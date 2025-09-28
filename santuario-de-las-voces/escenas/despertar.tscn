@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://bgwx15nulqm0d"]
+
+[ext_resource type="Texture2D" uid="uid://djgnedepuskn0" path="res://imagenes/New Piskel (1).png" id="1_kbqtg"]
+[ext_resource type="Texture2D" uid="uid://dx04obhoqywai" path="res://imagenes/part-Slice 488.png" id="2_wwao1"]
+[ext_resource type="Texture2D" uid="uid://bwi1ct13ws16x" path="res://imagenes/part-Slice 301.png" id="3_wwao1"]
+[ext_resource type="PackedScene" uid="uid://dypm86wf4ncgv" path="res://escenas/elisa.tscn" id="4_f3qe2"]
+[ext_resource type="Script" uid="uid://c0q4bgtlg3sk2" path="res://scripts/key.gd" id="5_ff1c2"]
+[ext_resource type="AudioStream" uid="uid://b2kp5uugluxik" path="res://musica/dueling-music-box-horror-373912.mp3" id="6_guacp"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_f3qe2"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_f3qe2"]
+distance = -648.0
+
+[sub_resource type="GDScript" id="GDScript_jev83"]
+script/source = "extends Area2D
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.name == \"elisa\":
+		body.has_key = true  
+		queue_free()  
+"
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_kbqtg")
+
+[node name="PartSlice488" type="Sprite2D" parent="."]
+position = Vector2(958, 417)
+scale = Vector2(15.031718, 13.235434)
+texture = ExtResource("2_wwao1")
+
+[node name="PartSlice301" type="Sprite2D" parent="."]
+position = Vector2(662, 554.00006)
+scale = Vector2(7.90625, 10.25)
+texture = ExtResource("3_wwao1")
+
+[node name="elisa" parent="." instance=ExtResource("4_f3qe2")]
+position = Vector2(260, 521)
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = -4.0
+offset_top = 627.0
+offset_right = 1155.0
+offset_bottom = 650.0
+texture = SubResource("CanvasTexture_f3qe2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+disable_mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_f3qe2")
+metadata/_edit_group_ = true
+
+[node name="key" type="Node2D" parent="."]
+scale = Vector2(2.7460957, 2.4571416)
+script = ExtResource("5_ff1c2")
+
+[node name="Area2D" type="Area2D" parent="key"]
+scale = Vector2(4.8721766, 1.8274323)
+script = SubResource("GDScript_jev83")
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_guacp")
+autoplay = true
+parameters/looping = false
+
+[connection signal="body_entered" from="key/Area2D" to="key/Area2D" method="_on_body_entered"]

@@ -1,0 +1,140 @@
+[gd_scene load_steps=21 format=3 uid="uid://dypm86wf4ncgv"]
+
+[ext_resource type="Script" uid="uid://grgcvlgiqxd3" path="res://scripts/elisa.gd" id="1_1g2tj"]
+[ext_resource type="Texture2D" uid="uid://c2jjvrvcaxosy" path="res://imagenes/Elisa_i (1).png" id="1_hv5sb"]
+[ext_resource type="Texture2D" uid="uid://drrgsale1ux4g" path="res://imagenes/Elisa_wr.png" id="2_1g2tj"]
+[ext_resource type="Texture2D" uid="uid://d0rrxt08fmuyu" path="res://imagenes/Elisa_w.png" id="3_7y24q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_575ql"]
+atlas = ExtResource("1_hv5sb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yskj3"]
+atlas = ExtResource("1_hv5sb")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88rpj"]
+atlas = ExtResource("2_1g2tj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78qhn"]
+atlas = ExtResource("2_1g2tj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc7p4"]
+atlas = ExtResource("2_1g2tj")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqjfk"]
+atlas = ExtResource("2_1g2tj")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj41b"]
+atlas = ExtResource("2_1g2tj")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wo53q"]
+atlas = ExtResource("2_1g2tj")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsfvl"]
+atlas = ExtResource("3_7y24q")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owyui"]
+atlas = ExtResource("3_7y24q")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxbqq"]
+atlas = ExtResource("3_7y24q")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pn0c"]
+atlas = ExtResource("3_7y24q")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slheh"]
+atlas = ExtResource("3_7y24q")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdagx"]
+atlas = ExtResource("3_7y24q")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5spbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_575ql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yskj3")
+}],
+"loop": true,
+"name": &"indle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88rpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78qhn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tc7p4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqjfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj41b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wo53q")
+}],
+"loop": true,
+"name": &"walk_l",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsfvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owyui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxbqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pn0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slheh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdagx")
+}],
+"loop": true,
+"name": &"walk_r",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gkbri"]
+size = Vector2(10, 19)
+
+[node name="elisa" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+scale = Vector2(8.698925, 7.5182543)
+script = ExtResource("1_1g2tj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+sprite_frames = SubResource("SpriteFrames_5spbp")
+animation = &"walk_r"
+frame_progress = 0.6191787
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(-3, 0.5)
+shape = SubResource("RectangleShape2D_gkbri")
